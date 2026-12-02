@@ -1,3 +1,5 @@
+// Must stay the first import: loads .env before AppModule reads process.env.
+import './load-env';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import * as fs from 'fs';

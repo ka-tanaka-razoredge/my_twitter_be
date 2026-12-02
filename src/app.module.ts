@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { requireEnv } from './load-env';
 
 import { AuthModule } from './auth/auth.module';
 import { TweetsModule } from './tweets/tweets.module';
@@ -18,11 +19,11 @@ import { TweetRelationsModule } from './tweet-relations/tweet-relations.module';
   imports: [
     TypeOrmModule.forRoot({
       type: 'mysql',
-      host: 'localhost',
-      port: 3306,
-      username: 'razoredge',
-      password: 'REDACTED',
-      database: 'razoredge',
+      host: process.env.DB_HOST ?? 'localhost',
+      port: Number(process.env.DB_PORT ?? 3306),
+      username: requireEnv('DB_USERNAME'),
+      password: requireEnv('DB_PASSWORD'),
+      database: requireEnv('DB_DATABASE'),
       entities: [User, Tweet, TagEntity, Tag, TweetRelation],
       synchronize: false,
     }),
